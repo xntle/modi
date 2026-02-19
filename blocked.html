@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stay Focused — Modi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+      color: #1d1d1f;
+    }
+    .card {
+      text-align: center;
+      padding: 48px 40px;
+      max-width: 420px;
+    }
+    .pet {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pet img {
+      width: 140px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.06));
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    p {
+      font-size: 15px;
+      color: #86868b;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .break-options {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .break-btn {
+      padding: 12px 20px;
+      background: #f2f2f7;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      min-width: 80px;
+    }
+    .break-btn:hover {
+      background: #e8f0fe;
+      border-color: #007aff;
+    }
+    .break-btn:active {
+      transform: scale(0.96);
+    }
+    .break-btn .time {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1d1d1f;
+      display: block;
+    }
+    .break-btn .cost {
+      font-size: 11px;
+      color: #ff3b30;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: #aeaeb2;
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e5e5ea;
+    }
+
+    .go-back {
+      padding: 14px 36px;
+      background: #007aff;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+    }
+    .go-back:active { transform: scale(0.96); }
+
+    .health-info {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #aeaeb2;
+    }
+    .health-info span {
+      font-weight: 700;
+    }
+
+    /* Break active state */
+    .break-active {
+      display: none;
+    }
+    .break-active.show {
+      display: block;
+    }
+    .break-timer {
+      font-size: 64px;
+      font-weight: 200;
+      letter-spacing: -2px;
+      color: #1d1d1f;
+      margin: 24px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .break-label {
+      font-size: 13px;
+      color: #34c759;
+      font-weight: 600;
+    }
+
+    .choices { }
+    .choices.hide { display: none; }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #d1d1d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="pet">
+      <img src="assets/sundied.gif" alt="Pet">
+    </div>
+
+    <!-- Default: choose break or go back -->
+    <div id="choices" class="choices">
+      <h1>Stay focused!</h1>
+      <p>This site is blocked during your session.<br>Your pet loses health for every break.</p>
+
+      <div class="break-options">
+        <button class="break-btn" data-minutes="5">
+          <span class="time">5 min</span>
+          <span class="cost">-5 HP</span>
+        </button>
+        <button class="break-btn" data-minutes="10">
+          <span class="time">10 min</span>
+          <span class="cost">-10 HP</span>
+        </button>
+        <button class="break-btn" data-minutes="15">
+          <span class="time">15 min</span>
+          <span class="cost">-15 HP</span>
+        </button>
+        <button class="break-btn" data-minutes="30">
+          <span class="time">30 min</span>
+          <span class="cost">-30 HP</span>
+        </button>
+      </div>
+
+      <div class="divider">or</div>
+
+      <button class="go-back" id="goBackBtn">Stay Focused</button>
+
+      <div class="health-info">
+        Your pet has <span id="currentHealth">--</span> HP remaining
+      </div>
+    </div>
+
+    <!-- Break active: show countdown -->
+    <div id="breakActive" class="break-active">
+      <div class="break-label">Break Time</div>
+      <div class="break-timer" id="breakTimer">--:--</div>
+      <p>Enjoy your break. You'll be redirected<br>when the timer runs out.</p>
+      <button class="go-back" id="endBreakEarly">Back to Focus</button>
+    </div>
+
+    <div class="footer">Modi</div>
+  </div>
+
+  <script>
+    const goBackBtn = document.getElementById("goBackBtn");
+    const choices = document.getElementById("choices");
+    const breakActive = document.getElementById("breakActive");
+    const breakTimer = document.getElementById("breakTimer");
+    const currentHealth = document.getElementById("currentHealth");
+
+    // Load current health
+    chrome.runtime.sendMessage({ type: "GET_STATE" }, (state) => {
+      if (chrome.runtime.lastError || !state) return;
+      currentHealth.textContent = Math.round(state.petHealth);
+
+      // If already on a break, show break timer
+      if (state.breakEnd && Date.now() < state.breakEnd) {
+        showBreakTimer(state.breakEnd);
+      }
+    });
+
+    // Go back = stay focused
+    goBackBtn.addEventListener("click", () => {
+      history.back();
+    });
+
+    // Break buttons
+    document.querySelectorAll(".break-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const minutes = parseInt(btn.dataset.minutes, 10);
+        chrome.runtime.sendMessage({ type: "TAKE_BREAK", minutes }, (state) => {
+          if (chrome.runtime.lastError || !state) return;
+          if (state.petHealth <= 0) {
+            // Pet died, go to new tab
+            chrome.tabs.getCurrent((tab) => {
+              chrome.tabs.update(tab.id, { url: "chrome://newtab" });
+            });
+            return;
+          }
+          showBreakTimer(state.breakEnd);
+          // Navigate back so they can use the site
+          setTimeout(() => history.back(), 500);
+        });
+      });
+    });
+
+    function showBreakTimer(endTime) {
+      choices.classList.add("hide");
+      breakActive.classList.add("show");
+
+      function tick() {
+        const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+        if (remaining <= 0) {
+          // Break over, redirect
+          chrome.tabs.getCurrent((tab) => {
+            chrome.tabs.update(tab.id, { url: "chrome://newtab" });
+          });
+          return;
+        }
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        breakTimer.textContent =
+          String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        setTimeout(tick, 1000);
+      }
+      tick();
+    }
+
+    document.getElementById("endBreakEarly").addEventListener("click", () => {
+      chrome.tabs.getCurrent((tab) => {
+        chrome.tabs.update(tab.id, { url: "chrome://newtab" });
+      });
+    });
+  </script>
+</body>
+</html>

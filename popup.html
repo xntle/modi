@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modi</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- ONBOARDING STEP 1: Goal -->
+    <div id="step1" class="step hidden">
+      <div class="step-header">
+        <span class="step-count">1 of 3</span>
+      </div>
+      <h1 class="step-title">What are you<br>working on?</h1>
+      <p class="step-desc">Set a goal to keep your pet motivated.</p>
+
+      <div class="goal-options">
+        <button class="goal-chip" data-goal="Studying">Studying</button>
+        <button class="goal-chip" data-goal="Working">Working</button>
+        <button class="goal-chip" data-goal="Creating">Creating</button>
+        <button class="goal-chip" data-goal="Reading">Reading</button>
+        <button class="goal-chip" data-goal="Coding">Coding</button>
+        <button class="goal-chip" data-goal="Writing">Writing</button>
+      </div>
+      <input type="text" id="customGoal" class="text-input" placeholder="Or type your own...">
+
+      <button id="step1Next" class="btn btn-primary btn-full" disabled>Continue</button>
+    </div>
+
+    <!-- ONBOARDING STEP 2: Intensity -->
+    <div id="step2" class="step hidden">
+      <div class="step-header">
+        <button class="back-btn" data-back="1">&larr;</button>
+        <span class="step-count">2 of 3</span>
+      </div>
+      <h1 class="step-title">How deep do you<br>want to focus?</h1>
+      <p class="step-desc">This sets your pet's health. More health = more breaks allowed.</p>
+
+      <div class="intensity-options">
+        <button class="intensity-card selected" data-health="50">
+          <div class="intensity-left">
+            <div class="intensity-label">Light</div>
+            <div class="intensity-desc">A few breaks won't hurt</div>
+          </div>
+          <div class="intensity-hp">50 HP</div>
+        </button>
+        <button class="intensity-card" data-health="100">
+          <div class="intensity-left">
+            <div class="intensity-label">Normal</div>
+            <div class="intensity-desc">Balanced focus session</div>
+          </div>
+          <div class="intensity-hp">100 HP</div>
+        </button>
+        <button class="intensity-card" data-health="150">
+          <div class="intensity-left">
+            <div class="intensity-label">Deep</div>
+            <div class="intensity-desc">Maximum concentration</div>
+          </div>
+          <div class="intensity-hp">150 HP</div>
+        </button>
+      </div>
+
+      <button id="step2Next" class="btn btn-primary btn-full">Continue</button>
+    </div>
+
+    <!-- ONBOARDING STEP 3: Block Sites -->
+    <div id="step3" class="step hidden">
+      <div class="step-header">
+        <button class="back-btn" data-back="2">&larr;</button>
+        <span class="step-count">3 of 3</span>
+      </div>
+      <h1 class="step-title">Block distractions</h1>
+      <p class="step-desc">Toggle what to block. Expand for granular control.</p>
+
+      <div id="sitesList" class="sites-list"></div>
+
+      <div class="custom-domain-row">
+        <input type="text" id="customDomainInput" class="text-input" placeholder="Add custom site...">
+        <button id="addCustomDomain" class="btn btn-small">Add</button>
+      </div>
+      <div id="customDomainsList" class="custom-domains-list"></div>
+
+      <button id="startSession" class="btn btn-primary btn-full">Start Session</button>
+    </div>
+
+    <!-- ACTIVE SESSION VIEW -->
+    <div id="sessionView" class="step hidden">
+      <div class="session-header">
+        <div class="session-goal" id="sessionGoal">Studying</div>
+        <button id="settingsBtn" class="icon-btn" title="Settings">&#9881;</button>
+      </div>
+
+      <div class="pet-area">
+        <div class="pet-container">
+          <img id="petImage" class="pet-image" src="assets/sundied.gif" alt="Pet">
+        </div>
+        <div class="health-bar-container">
+          <div id="healthBar" class="health-bar"></div>
+        </div>
+        <div id="petMood" class="pet-mood">Focused & Happy!</div>
+        <div class="health-detail">
+          <span id="healthText">100</span> / <span id="maxHealthText">100</span> HP
+        </div>
+      </div>
+
+      <div class="session-stats">
+        <div class="stat">
+          <div class="stat-value" id="breaksTaken">0</div>
+          <div class="stat-label">Breaks taken</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="breakMinutes">0</div>
+          <div class="stat-label">Minutes off</div>
+        </div>
+      </div>
+
+      <button id="endSessionBtn" class="btn btn-secondary btn-full">End Session</button>
+    </div>
+
+    <!-- PET DIED VIEW -->
+    <div id="diedView" class="step hidden">
+      <div class="died-content">
+        <div class="pet-container">
+          <img class="pet-image" src="assets/sundied.gif" alt="Pet">
+        </div>
+        <h1 class="step-title">Your pet fainted!</h1>
+        <p class="step-desc">Too many breaks drained all its health.<br>Try again with more focus!</p>
+        <button id="restartBtn" class="btn btn-primary btn-full">Try Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
